@@ -1,0 +1,333 @@
+{
+  "before": {
+    "revision": "backup1126",
+    "commit": "d35a4ca600ab693fc4db4203557ce99569cad515",
+    "source_sha256": {
+      "app/lib/data/live_translation_alignment.dart": "9bc5e508ed1e1fd2404117e4f3d52fb2f1b8e9b3f1c922e0436c3ddce19079a6",
+      "app/lib/core/utils.dart": "264ae32657993b5c5799b427ffa53beb809538b5fcde9d9e3fc48c53333e4170"
+    }
+  },
+  "after": {
+    "revision": "WORKTREE",
+    "commit": null,
+    "source_sha256": {
+      "app/lib/data/live_translation_alignment.dart": "b5f726244679c00986df8043653634422918ea811f5b1f32191894ae2b841da7",
+      "app/lib/core/utils.dart": "264ae32657993b5c5799b427ffa53beb809538b5fcde9d9e3fc48c53333e4170"
+    }
+  },
+  "harness_sha256": "a9080de265220946ce767870c899e031312ad977f054b37a1124f39890bdcbce",
+  "pub_lock_sha256": "5763b49fe4d6b78ffb1b7cf1da73614ad5d638f92852e73c0ed69a0181c9865e",
+  "dart": "Dart SDK version: 3.14.0 (stable) (Wed Nov 4 16:28:39 2026 -0800) on \"macos_arm64\"",
+  "results": {
+    "unit": "microseconds",
+    "inputs": "ordinary Dart maps",
+    "runs": [
+      {
+        "scene": "disjoint_turns",
+        "live": 1800,
+        "offline": 1800,
+        "warmup_pairs": 3,
+        "measured_pairs": 12,
+        "samples": [
+          {
+            "pair": 0,
+            "implementation": "before",
+            "elapsed_us": 10209,
+            "returned_targets": 1800
+          },
+          {
+            "pair": 0,
+            "implementation": "after",
+            "elapsed_us": 11399,
+            "returned_targets": 1800
+          },
+          {
+            "pair": 1,
+            "implementation": "after",
+            "elapsed_us": 3128,
+            "returned_targets": 1800
+          },
+          {
+            "pair": 1,
+            "implementation": "before",
+            "elapsed_us": 1709,
+            "returned_targets": 1800
+          },
+          {
+            "pair": 2,
+            "implementation": "before",
+            "elapsed_us": 1161,
+            "returned_targets": 1800
+          },
+          {
+            "pair": 2,
+            "implementation": "after",
+            "elapsed_us": 1278,
+            "returned_targets": 1800
+          },
+          {
+            "pair": 3,
+            "implementation": "after",
+            "elapsed_us": 1256,
+            "returned_targets": 1800
+          },
+          {
+            "pair": 3,
+            "implementation": "before",
+            "elapsed_us": 3211,
+            "returned_targets": 1800
+          },
+          {
+            "pair": 4,
+            "implementation": "before",
+            "elapsed_us": 1355,
+            "returned_targets": 1800
+          },
+          {
+            "pair": 4,
+            "implementation": "after",
+            "elapsed_us": 1452,
+            "returned_targets": 1800
+          },
+          {
+            "pair": 5,
+            "implementation": "after",
+            "elapsed_us": 1593,
+            "returned_targets": 1800
+          },
+          {
+            "pair": 5,
+            "implementation": "before",
+            "elapsed_us": 2110,
+            "returned_targets": 1800
+          },
+          {
+            "pair": 6,
+            "implementation": "before",
+            "elapsed_us": 1298,
+            "returned_targets": 1800
+          },
+          {
+            "pair": 6,
+            "implementation": "after",
+            "elapsed_us": 1402,
+            "returned_targets": 1800
+          },
+          {
+            "pair": 7,
+            "implementation": "after",
+            "elapsed_us": 1387,
+            "returned_targets": 1800
+          },
+          {
+            "pair": 7,
+            "implementation": "before",
+            "elapsed_us": 4207,
+            "returned_targets": 1800
+          },
+          {
+            "pair": 8,
+            "implementation": "before",
+            "elapsed_us": 1229,
+            "returned_targets": 1800
+          },
+          {
+            "pair": 8,
+            "implementation": "after",
+            "elapsed_us": 1652,
+            "returned_targets": 1800
+          },
+          {
+            "pair": 9,
+            "implementation": "after",
+            "elapsed_us": 2079,
+            "returned_targets": 1800
+          },
+          {
+            "pair": 9,
+            "implementation": "before",
+            "elapsed_us": 1337,
+            "returned_targets": 1800
+          },
+          {
+            "pair": 10,
+            "implementation": "before",
+            "elapsed_us": 1219,
+            "returned_targets": 1800
+          },
+          {
+            "pair": 10,
+            "implementation": "after",
+            "elapsed_us": 6706,
+            "returned_targets": 1800
+          },
+          {
+            "pair": 11,
+            "implementation": "after",
+            "elapsed_us": 2043,
+            "returned_targets": 1800
+          },
+          {
+            "pair": 11,
+            "implementation": "before",
+            "elapsed_us": 1662,
+            "returned_targets": 1800
+          }
+        ]
+      },
+      {
+        "scene": "single_enclosing_turn",
+        "live": 1800,
+        "offline": 1801,
+        "warmup_pairs": 3,
+        "measured_pairs": 12,
+        "samples": [
+          {
+            "pair": 0,
+            "implementation": "before",
+            "elapsed_us": 140774,
+            "returned_targets": 1
+          },
+          {
+            "pair": 0,
+            "implementation": "after",
+            "elapsed_us": 7473,
+            "returned_targets": 1800
+          },
+          {
+            "pair": 1,
+            "implementation": "after",
+            "elapsed_us": 2486,
+            "returned_targets": 1800
+          },
+          {
+            "pair": 1,
+            "implementation": "before",
+            "elapsed_us": 125161,
+            "returned_targets": 1
+          },
+          {
+            "pair": 2,
+            "implementation": "before",
+            "elapsed_us": 187895,
+            "returned_targets": 1
+          },
+          {
+            "pair": 2,
+            "implementation": "after",
+            "elapsed_us": 4963,
+            "returned_targets": 1800
+          },
+          {
+            "pair": 3,
+            "implementation": "after",
+            "elapsed_us": 1734,
+            "returned_targets": 1800
+          },
+          {
+            "pair": 3,
+            "implementation": "before",
+            "elapsed_us": 121997,
+            "returned_targets": 1
+          },
+          {
+            "pair": 4,
+            "implementation": "before",
+            "elapsed_us": 130019,
+            "returned_targets": 1
+          },
+          {
+            "pair": 4,
+            "implementation": "after",
+            "elapsed_us": 1399,
+            "returned_targets": 1800
+          },
+          {
+            "pair": 5,
+            "implementation": "after",
+            "elapsed_us": 1366,
+            "returned_targets": 1800
+          },
+          {
+            "pair": 5,
+            "implementation": "before",
+            "elapsed_us": 158192,
+            "returned_targets": 1
+          },
+          {
+            "pair": 6,
+            "implementation": "before",
+            "elapsed_us": 64135,
+            "returned_targets": 1
+          },
+          {
+            "pair": 6,
+            "implementation": "after",
+            "elapsed_us": 1416,
+            "returned_targets": 1800
+          },
+          {
+            "pair": 7,
+            "implementation": "after",
+            "elapsed_us": 1356,
+            "returned_targets": 1800
+          },
+          {
+            "pair": 7,
+            "implementation": "before",
+            "elapsed_us": 60764,
+            "returned_targets": 1
+          },
+          {
+            "pair": 8,
+            "implementation": "before",
+            "elapsed_us": 64488,
+            "returned_targets": 1
+          },
+          {
+            "pair": 8,
+            "implementation": "after",
+            "elapsed_us": 1379,
+            "returned_targets": 1800
+          },
+          {
+            "pair": 9,
+            "implementation": "after",
+            "elapsed_us": 1355,
+            "returned_targets": 1800
+          },
+          {
+            "pair": 9,
+            "implementation": "before",
+            "elapsed_us": 154340,
+            "returned_targets": 1
+          },
+          {
+            "pair": 10,
+            "implementation": "before",
+            "elapsed_us": 98461,
+            "returned_targets": 1
+          },
+          {
+            "pair": 10,
+            "implementation": "after",
+            "elapsed_us": 1371,
+            "returned_targets": 1800
+          },
+          {
+            "pair": 11,
+            "implementation": "after",
+            "elapsed_us": 1335,
+            "returned_targets": 1800
+          },
+          {
+            "pair": 11,
+            "implementation": "before",
+            "elapsed_us": 91378,
+            "returned_targets": 1
+          }
+        ]
+      }
+    ]
+  }
+}

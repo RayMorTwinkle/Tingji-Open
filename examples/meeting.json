@@ -1,0 +1,10 @@
+{
+  "schema": "tingji.transcript.v1",
+  "title": "开放日排练 · 手工示例",
+  "durationMs": 12400,
+  "segments": [
+    {"startMs": 480, "endMs": 3940, "speaker": "林禾", "text": "周五开放日，我们把第一排留给需要手语翻译的观众。"},
+    {"startMs": 4120, "endMs": 8110, "speaker": "陈川", "text": "我负责更新座位图，明天中午前发给志愿者。"},
+    {"startMs": 8250, "endMs": 11870, "speaker": "林禾", "text": "好，到场后我们再一起走一遍无障碍路线。"}
+  ]
+}

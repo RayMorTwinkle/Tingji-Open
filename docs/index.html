@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5ed">
+  <meta name="description" content="听记的本地语音工作台。试一段译文对齐时间轴，了解如何在自己的电脑上把 WAV 转成分人逐字稿。">
+  <title>听记 Tingji Open · 本地语音工作台</title>
+  <link rel="stylesheet" href="assets/studio.css">
+  <script src="assets/replays.js" defer></script>
+  <script src="assets/timeline.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="mast wrap">
+  <a class="brand" href="#main" aria-label="听记首页"><span class="seal" aria-hidden="true">聽</span><b>听记</b><span class="edition" lang="en">Tingji Open</span></a>
+  <nav aria-label="页面目录"><a href="#lab">时间轴</a><a href="#start">本地使用</a><a href="#film">短片</a></nav>
+</header>
+<main id="main">
+  <section class="cover wrap" aria-labelledby="headline">
+    <div class="cover-copy"><p class="overline">本地语音工作台 <span lang="en">/ FIELD NOTES</span></p>
+      <h1 id="headline">这句话，<br><em>是谁说的？</em></h1>
+      <p class="intro">把录音变成带说话人和时间戳的逐字稿。用自己的模型在本机转写，再沿着一句话找回它在录音里的位置。</p>
+      <div class="actions"><a class="primary" href="#lab">试一段时间轴</a><a class="secondary" href="#start">运行开源客户端</a></div>
+    </div>
+    <figure class="cover-art"><img src="assets/cassette.webp" width="1200" height="800" alt="模拟磁带的卷轴与空白标签，听记的声音档案概念配图"><figcaption><span lang="en">TINGJI &nbsp;/&nbsp; SOUND ARCHIVE</span><span>声音档案 · 概念配图</span></figcaption></figure>
+  </section>
+  <section id="lab" class="lab">
+    <div class="wrap lab-head"><div><p class="overline">译文对齐实验</p><h2>一句译文，该贴在哪？</h2></div>
+    <p>实时翻译先出现，离线分段稍后完成。两段发言可能同时覆盖一句译文。切换案例和版本，看看它最后归到哪一段。</p></div>
+    <div class="wrap">
+      <fieldset id="scenes" class="scenes"><legend class="sr">选择演示案例</legend>
+        <label><input type="radio" name="scene" value="nested" checked><span>短句被长段包住</span></label>
+        <label><input type="radio" name="scene" value="split"><span>一句话被拆开</span></label>
+        <label><input type="radio" name="scene" value="silence"><span>译文落在静默处</span></label>
+      </fieldset>
+      <div class="console">
+        <div class="console-top"><span class="mono">离线发言 / 实时译文</span>
+          <fieldset id="versions" class="versions"><legend class="sr">选择对齐规则</legend>
+            <label><input type="radio" name="version" value="old"><span>重构前</span></label>
+            <label><input type="radio" name="version" value="new" checked><span>重构后</span></label>
+          </fieldset>
+        </div>
+        <div id="diagram" class="diagram" role="img" aria-label="时间轴正在载入"></div>
+        <div id="outcome" class="outcome" aria-live="polite" aria-atomic="true"></div>
+      </div>
+      <noscript><p>开启 JavaScript 可切换时间轴。长段覆盖第 0 至 10 秒，短句和实时译文同在第 4 至 5 秒。旧规则选长段，新规则选短句。</p></noscript>
+      <details class="lab-evidence"><summary>展开同条件复测结果</summary>
+        <p>在 Apple M1 Max 上用 Dart 3.14.0 重放相同的人工时间戳。计时包含建索引和生成输出，每组为十二对交替运行的中位数。</p>
+        <table><thead><tr><th scope="col">检查项</th><th scope="col">重构前</th><th scope="col">重构后</th></tr></thead>
+        <tbody><tr><th scope="row">边界用例</th><td>7 / 11</td><td>11 / 11</td></tr>
+        <tr><th scope="row">符合穷举规则的输入</th><td>404 / 500</td><td>500 / 500</td></tr>
+        <tr><th scope="row">互不相交的短轮次</th><td>1.509 ms</td><td>1.623 ms</td></tr>
+        <tr><th scope="row">加一条包住全场的长轮次</th><td>123.579 ms</td><td>1.389 ms</td></tr></tbody></table>
+        <p>普通短轮次的中位数略有增加。长段组会触发旧扫描反复回头。两种场景均只测回贴函数。</p>
+        <a href="evals/artifacts/paired-timing.json">查看每次计时的原始数据</a>
+      </details>
+      <p class="lab-note">合成时间戳示意，来自完整应用的译文回贴问题。<a href="evals/refactor-1126-report.md">查阅实验记录与复现命令</a></p>
+    </div>
+  </section>
+  <section class="start wrap section" id="start">
+    <div class="section-head"><p class="overline">开源客户端</p><h2>在自己的电脑上听写。</h2><p>先用一份手写逐字稿试导出，再给客户端接上本地语音模型，处理自己的录音。</p></div>
+    <div class="recipe"><div><h3>试导出字幕</h3><p>在仓库根目录运行。示例里的台词为原创演示，命令会把带时间戳的 SRT 输出到终端。</p></div>
+    <pre><code>python3 -m tingji render examples/meeting.json --format srt</code></pre></div>
+    <div class="recipe"><div><h3>转写自己的 WAV</h3><p>按照模型准备说明安装推理依赖，将指定模型放入本机目录。客户端识别说话人轮次，依次转写并输出 Markdown。</p></div>
+    <pre><code>python3 -m tingji transcribe meeting.wav --models models --format md</code></pre></div>
+    <div class="listening"><h3>听一处真实的识别错误</h3><p>我们用两种合成音色读了一段英文，再用开源管线处理，手动指定两名说话人。第二轮原稿是 <span lang="en">the notes today</span>，模型写成了 <span lang="en">the notice in May</span>。点击时间戳可以自己听。</p>
+<audio id="studio-audio" controls preload="metadata" src="media/studio.wav" aria-label="英文合成示例原声"></audio>
+<ol><li><button type="button" data-start="0.03" aria-label="从 0.03 秒播放说话人 1的原声"><time>00.03s</time> 说话人 1</button><span lang="en">Good morning, please open the window before we start to the meeting.</span></li><li><button type="button" data-start="5.296" aria-label="从 5.296 秒播放说话人 2的原声"><time>05.30s</time> 说话人 2</button><span lang="en">I will write the notice in May. Please send a copy to the full team.</span></li><li><button type="button" data-start="10.78" aria-label="从 10.78 秒播放说话人 1的原声"><time>10.78s</time> 说话人 1</button><span lang="en">Thank you. We can check the calendar after lunch.</span></li></ol><p id="audio-status" role="status"></p></div>
+    <div class="resource-links"><a href="guide/tingji-cli.zip" download>下载客户端源码包</a><a href="guide/index.html">客户端使用说明</a><a href="guide/index.html#models">模型准备与授权</a><a href="guide/meeting.json" download>下载示例逐字稿</a></div>
+  </section>
+  <section class="screening wrap section" id="film"><div class="section-head"><p class="overline">听记短片</p><h2>从一段声音，到一句原话。</h2><p>听一段中文讲解，看声音、分段与逐字稿怎样在同一条时间轴上汇合。</p></div>
+    <video controls playsinline preload="metadata" poster="media/poster.jpg" aria-label="听记中文宣传短片，含画内字幕"><source src="media/promo.mp4" type="video/mp4">浏览器无法播放内嵌视频。</video>
+    <a class="movie-download" href="media/promo.mp4" download>下载 MP4 短片</a>
+  </section>
+</main>
+<footer class="wrap foot"><span class="brand"><span class="seal" aria-hidden="true">聽</span><b>听记</b></span><p>RayMorTwinkle · Tingji Open<br><small>题图为 AI 生成的磁带概念图。</small></p><a href="#main">回到页首</a></footer>
+</body>
+</html>

@@ -1,0 +1,427 @@
+{
+  "revision": "WORKTREE",
+  "commit": null,
+  "source_sha256": {
+    "app/lib/data/live_translation_alignment.dart": "b5f726244679c00986df8043653634422918ea811f5b1f32191894ae2b841da7",
+    "app/lib/core/utils.dart": "264ae32657993b5c5799b427ffa53beb809538b5fcde9d9e3fc48c53333e4170"
+  },
+  "harness_sha256": "105b8a019755e46537d4bdc43d1c8a79d2d4c6c7284ee95d5aad07f782d44929",
+  "pub_lock_sha256": "5763b49fe4d6b78ffb1b7cf1da73614ad5d638f92852e73c0ed69a0181c9865e",
+  "dart": "Dart SDK version: 3.14.0 (stable) (Wed Nov 4 16:28:39 2026 -0800) on \"macos_arm64\"",
+  "results": {
+    "fixtures": [
+      {
+        "case": "nested_exact",
+        "live": [
+          {
+            "id": 1,
+            "startMs": 4000,
+            "endMs": 5000,
+            "text": "短句"
+          }
+        ],
+        "turns": [
+          {
+            "id": "long",
+            "start_ms": 0,
+            "end_ms": 10000
+          },
+          {
+            "id": "short",
+            "start_ms": 4000,
+            "end_ms": 5000
+          }
+        ],
+        "expected": [
+          {
+            "id": "short",
+            "text": "短句"
+          }
+        ],
+        "actual": [
+          {
+            "id": "short",
+            "text": "短句"
+          }
+        ],
+        "pass": true
+      },
+      {
+        "case": "same_left_smaller_boundary_error",
+        "live": [
+          {
+            "id": 1,
+            "startMs": 200,
+            "endMs": 900,
+            "text": "共同起点"
+          }
+        ],
+        "turns": [
+          {
+            "id": "wide",
+            "start_ms": 0,
+            "end_ms": 2500
+          },
+          {
+            "id": "tight",
+            "start_ms": 0,
+            "end_ms": 1000
+          }
+        ],
+        "expected": [
+          {
+            "id": "tight",
+            "text": "共同起点"
+          }
+        ],
+        "actual": [
+          {
+            "id": "tight",
+            "text": "共同起点"
+          }
+        ],
+        "pass": true
+      },
+      {
+        "case": "largest_intersection_first",
+        "live": [
+          {
+            "id": 1,
+            "startMs": 200,
+            "endMs": 1000,
+            "text": "完整的一句"
+          }
+        ],
+        "turns": [
+          {
+            "id": "short",
+            "start_ms": 200,
+            "end_ms": 800
+          },
+          {
+            "id": "wide",
+            "start_ms": 100,
+            "end_ms": 3000
+          }
+        ],
+        "expected": [
+          {
+            "id": "wide",
+            "text": "完整的一句"
+          }
+        ],
+        "actual": [
+          {
+            "id": "wide",
+            "text": "完整的一句"
+          }
+        ],
+        "pass": true
+      },
+      {
+        "case": "split_once",
+        "live": [
+          {
+            "id": 1,
+            "startMs": 0,
+            "endMs": 3000,
+            "text": "拆分"
+          }
+        ],
+        "turns": [
+          {
+            "id": "b",
+            "start_ms": 1000,
+            "end_ms": 3000
+          },
+          {
+            "id": "a",
+            "start_ms": 0,
+            "end_ms": 1000
+          }
+        ],
+        "expected": [
+          {
+            "id": "b",
+            "text": "拆分"
+          }
+        ],
+        "actual": [
+          {
+            "id": "b",
+            "text": "拆分"
+          }
+        ],
+        "pass": true
+      },
+      {
+        "case": "join_in_time_order",
+        "live": [
+          {
+            "id": 2,
+            "startMs": 400,
+            "endMs": 800,
+            "text": "第二句"
+          },
+          {
+            "id": 1,
+            "startMs": 0,
+            "endMs": 400,
+            "text": "第一句"
+          }
+        ],
+        "turns": [
+          {
+            "id": "a",
+            "start_ms": 0,
+            "end_ms": 800
+          }
+        ],
+        "expected": [
+          {
+            "id": "a",
+            "text": "第一句\n第二句"
+          }
+        ],
+        "actual": [
+          {
+            "id": "a",
+            "text": "第一句\n第二句"
+          }
+        ],
+        "pass": true
+      },
+      {
+        "case": "silence_and_touching_edges",
+        "live": [
+          {
+            "id": 1,
+            "startMs": 200,
+            "endMs": 300,
+            "text": "空隙"
+          }
+        ],
+        "turns": [
+          {
+            "id": "a",
+            "start_ms": 0,
+            "end_ms": 200
+          },
+          {
+            "id": "b",
+            "start_ms": 300,
+            "end_ms": 400
+          }
+        ],
+        "expected": [],
+        "actual": [],
+        "pass": true
+      },
+      {
+        "case": "same_span_id_tiebreak",
+        "live": [
+          {
+            "id": 1,
+            "startMs": 0,
+            "endMs": 100,
+            "text": "同分"
+          }
+        ],
+        "turns": [
+          {
+            "id": "z",
+            "start_ms": 0,
+            "end_ms": 100
+          },
+          {
+            "id": "a",
+            "start_ms": 0,
+            "end_ms": 100
+          }
+        ],
+        "expected": [
+          {
+            "id": "a",
+            "text": "同分"
+          }
+        ],
+        "actual": [
+          {
+            "id": "a",
+            "text": "同分"
+          }
+        ],
+        "pass": true
+      },
+      {
+        "case": "same_onset_numeric_live_id",
+        "live": [
+          {
+            "id": 10,
+            "startMs": 0,
+            "endMs": 100,
+            "text": "十"
+          },
+          {
+            "id": 2,
+            "startMs": 0,
+            "endMs": 100,
+            "text": "二"
+          }
+        ],
+        "turns": [
+          {
+            "id": "a",
+            "start_ms": 0,
+            "end_ms": 100
+          }
+        ],
+        "expected": [
+          {
+            "id": "a",
+            "text": "二\n十"
+          }
+        ],
+        "actual": [
+          {
+            "id": "a",
+            "text": "二\n十"
+          }
+        ],
+        "pass": true
+      },
+      {
+        "case": "discard_empty_ranges",
+        "live": [
+          {
+            "id": 1,
+            "startMs": 700,
+            "endMs": 700,
+            "text": "零长"
+          },
+          {
+            "id": 2,
+            "startMs": 90,
+            "endMs": 80,
+            "text": "反向"
+          }
+        ],
+        "turns": [
+          {
+            "id": "a",
+            "start_ms": 0,
+            "end_ms": 1000
+          },
+          {
+            "id": "b",
+            "start_ms": 20,
+            "end_ms": 20
+          }
+        ],
+        "expected": [],
+        "actual": [],
+        "pass": true
+      },
+      {
+        "case": "long_query_before_short_query",
+        "live": [
+          {
+            "id": 1,
+            "startMs": 100,
+            "endMs": 900,
+            "text": "前"
+          },
+          {
+            "id": 2,
+            "startMs": 200,
+            "endMs": 300,
+            "text": "后"
+          }
+        ],
+        "turns": [
+          {
+            "id": "first",
+            "start_ms": 200,
+            "end_ms": 300
+          },
+          {
+            "id": "second",
+            "start_ms": 400,
+            "end_ms": 900
+          }
+        ],
+        "expected": [
+          {
+            "id": "second",
+            "text": "前"
+          },
+          {
+            "id": "first",
+            "text": "后"
+          }
+        ],
+        "actual": [
+          {
+            "id": "second",
+            "text": "前"
+          },
+          {
+            "id": "first",
+            "text": "后"
+          }
+        ],
+        "pass": true
+      },
+      {
+        "case": "equal_split_earlier_onset",
+        "live": [
+          {
+            "id": 1,
+            "startMs": 0,
+            "endMs": 1000,
+            "text": "平分"
+          }
+        ],
+        "turns": [
+          {
+            "id": "z",
+            "start_ms": 500,
+            "end_ms": 1000
+          },
+          {
+            "id": "a",
+            "start_ms": 0,
+            "end_ms": 500
+          }
+        ],
+        "expected": [
+          {
+            "id": "a",
+            "text": "平分"
+          }
+        ],
+        "actual": [
+          {
+            "id": "a",
+            "text": "平分"
+          }
+        ],
+        "pass": true
+      }
+    ],
+    "fixture_passed": 11,
+    "fixture_total": 11,
+    "random": {
+      "seed": 1126,
+      "matches": 500,
+      "total": 500
+    },
+    "stress": {
+      "span_ms": 7200000,
+      "live": 1800,
+      "offline": 1801,
+      "correct_targets": 1800,
+      "offline_time_field_reads": 3602
+    }
+  }
+}

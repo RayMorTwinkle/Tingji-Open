@@ -1,0 +1,25 @@
+{
+  "schema": "tingji.transcript.v1",
+  "title": "studio",
+  "durationMs": 14969,
+  "segments": [
+    {
+      "startMs": 30,
+      "endMs": 4402,
+      "speaker": "说话人 1",
+      "text": "Good morning, please open the window before we start to the meeting."
+    },
+    {
+      "startMs": 5296,
+      "endMs": 9718,
+      "speaker": "说话人 2",
+      "text": "I will write the notice in May. Please send a copy to the full team."
+    },
+    {
+      "startMs": 10780,
+      "endMs": 13970,
+      "speaker": "说话人 1",
+      "text": "Thank you. We can check the calendar after lunch."
+    }
+  ]
+}

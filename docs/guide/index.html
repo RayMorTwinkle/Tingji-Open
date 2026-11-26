@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>本地运行 · 听记 Tingji Open</title><link rel="stylesheet" href="../assets/studio.css"></head>
+<body><header class="mast wrap"><a class="brand" href="../index.html"><span class="seal">聽</span><b>听记</b><span class="edition">Tingji Open</span></a><a href="../index.html#start">返回工作台</a></header>
+<main class="wrap section guide"><p class="overline">本地客户端使用手册</p><h1>先导出，再听写。</h1>
+<p>以下命令均从 Tingji-Open 源码根目录运行。客户端支持 Markdown、SRT 和 JSON。CPU 推理支持最长十分钟的 16 kHz 单声道 PCM16 WAV。</p>
+<p><a class="primary" href="tingji-cli.zip" download>下载客户端源码包</a></p>
+<h2>查看自己的第一份字幕</h2><p>这一步使用 Python 标准库，输入是一份已经标好说话人和时间戳的手写逐字稿。</p>
+<pre><code>python3 -m tingji render examples/meeting.json --format srt</code></pre>
+<p><a href="meeting.json" download>下载手写示例 JSON</a></p>
+<h2 id="models">准备推理环境与模型</h2><p>推荐使用 Python 3.12 虚拟环境。先按源码根目录的 <code>MODELS.md</code> 获取固定版本的 SenseVoice、pyannote 分段与 CAM++ 嵌入模型。上游模型的使用条件分别适用。权重需自行下载，仓库不包含权重。</p>
+<pre><code>python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python tools/prepare_models.py downloads models</code></pre>
+<p>把两个原始压缩包和一个嵌入模型放在 <code>downloads/</code> 中。准备脚本会核对下载件、解包并校验运行时文件，完成后可以断网运行。<a href="MODELS.md" download>下载模型来源与许可说明</a></p>
+<h2>用两种合成声音跑一次</h2>
+<pre><code>python -m tingji transcribe examples/studio.wav --models models --speakers 2 --language en --format json</code></pre>
+<p>将输出与 <code>examples/studio.transcript.json</code> 对读，或在工作台里回听第二句。处理自己的中文录音时替换 WAV 路径，设置 <code>--language zh</code>，也可省略人数参数使用自动聚类。</p>
+<p><a href="../index.html#start">试听实际识别结果</a></p>
+</main></body></html>

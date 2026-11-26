@@ -1,0 +1,18 @@
+test_long_turn_cut_at_quiet_frame_without_gap (test_cli.AudioTests.test_long_turn_cut_at_quiet_frame_without_gap) ... ok
+test_reject_stereo_and_truncation (test_cli.AudioTests.test_reject_stereo_and_truncation) ... ok
+test_silent_wav (test_cli.IntegrationTests.test_silent_wav) ... ok
+test_synthetic_two_voice_wav (test_cli.IntegrationTests.test_synthetic_two_voice_wav) ... ok
+test_caption_whitespace_and_markdown_metacharacters (test_cli.TranscriptTests.test_caption_whitespace_and_markdown_metacharacters) ... ok
+test_cross_speaker_overlap_preserved (test_cli.TranscriptTests.test_cross_speaker_overlap_preserved) ... ok
+test_empty_srt_and_markdown (test_cli.TranscriptTests.test_empty_srt_and_markdown) ... ok
+test_failed_replace_preserves_prior_file_and_removes_temp (test_cli.TranscriptTests.test_failed_replace_preserves_prior_file_and_removes_temp) ... ok
+test_missing_models_or_invalid_option_fails_without_output (test_cli.TranscriptTests.test_missing_models_or_invalid_option_fails_without_output) ... ok
+test_render_without_native_dependencies (test_cli.TranscriptTests.test_render_without_native_dependencies) ... ok
+test_type_and_version_errors (test_cli.TranscriptTests.test_type_and_version_errors) ... ok
+test_unsorted_speakers_and_large_clocks (test_cli.TranscriptTests.test_unsorted_speakers_and_large_clocks) ... ok
+test_validate_interval_before_writing (test_cli.TranscriptTests.test_validate_interval_before_writing) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 4.500s
+
+OK

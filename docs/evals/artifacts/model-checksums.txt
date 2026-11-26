@@ -1,0 +1,6 @@
+7d1efa2138a65b0b488df37f8b89e3d91a60676e416f515b952358d83dfd347e  sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17.tar.bz2
+24615ee884c897d9d2ba09bb4d30da6bb1b15e685065962db5b02e76e4996488  sherpa-onnx-pyannote-segmentation-3-0.tar.bz2
+c71f0ce00bec95b07744e116345e33d8cbbe08cef896382cf907bf4b51a2cd51  sensevoice.onnx
+f449eb28dc567533d7fa59be34e2abca8784f771850c78a47fb731a31429a1dc  tokens.txt
+d582f4b4c6b48205de7e0643c57df0df5615a3c176189be3fc461e9d18827b5d  segmentation.onnx
+e6af4d4c444f3dab01d991bb9b7d5af98eb979e329f6c8880a19d5553561ed25  embedding.onnx
