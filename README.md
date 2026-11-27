@@ -1,10 +1,103 @@
-# 聽記 Tingji Open
+<div align="center">
 
-**把“谁在什么时候说了什么”留在自己的电脑上。** 给听记一段 WAV，它会生成按说话人排列的逐字稿。把 JSON 留给程序，把 SRT 放进播放器，或将 Markdown 带进采访笔记。权重准备好以后，音频处理可以全程断网。[交互展示](docs/index.html) · [中文短片](docs/media/promo.mp4)
+# 🎙️ 聽記 · Tingji Open
 
-## 先看一份可以拿走的字幕
+**会议结束了，那句重要的话，却还埋在录音里。**
 
-在仓库根目录运行。下面这条命令只用 Python 标准库，适合先看时间戳和导出格式。
+### 把声音还给现场，让每句话都有来处。
+
+一个本地优先的开源语音转写命令行工具：给它一段 WAV，带走有说话人和时间戳的逐字稿。
+
+[![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![CPU](https://img.shields.io/badge/推理-本地_CPU-12A887?style=for-the-badge)](MODELS.md)
+[![License](https://img.shields.io/badge/License-MIT-7357C7?style=for-the-badge)](LICENSE)
+[![体验站](https://img.shields.io/badge/GitHub_Pages-在线体验-2188A8?style=for-the-badge&logo=github&logoColor=white)](https://raymortwinkle.github.io/Tingji-Open/)
+[![宣传片](https://img.shields.io/badge/▶-中文宣传片-E69D45?style=for-the-badge)](https://raymortwinkle.github.io/Tingji-Open/media/promo.mp4)
+[![Star](https://img.shields.io/badge/⭐-点个_Star-F1B93B?style=for-the-badge)](https://github.com/raymortwinkle/Tingji-Open)
+
+**[✨ 在线交互体验站](https://raymortwinkle.github.io/Tingji-Open/) · [🎬 观看中文宣传片](https://raymortwinkle.github.io/Tingji-Open/media/promo.mp4) · [🚀 3 分钟上手](#quickstart) · [📊 实测对比](#evaluation) · [🏗️ 核心架构](#architecture)**
+
+<a href="https://raymortwinkle.github.io/Tingji-Open/media/promo.mp4"><img src="docs/media/showcase-1.png" alt="聽記中文宣传片封面：把声音还给现场，点击观看" width="100%"></a>
+
+**▶ 点击封面观看中文宣传片**　·　[进入在线交互展示 ↗](https://raymortwinkle.github.io/Tingji-Open/)
+
+</div>
+
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="docs/media/showcase-2.png" alt="宣传片画面：通过时间戳回到原句" width="100%"><br><b>⏱️ 回到那一秒</b><br>让时间戳带你找回上下文</td>
+    <td width="50%" align="center"><img src="docs/media/showcase-3.png" alt="宣传片画面：让每句话都有来处" width="100%"><br><b>🌿 让原话有迹可循</b><br>把声音整理成可带走的文字</td>
+  </tr>
+</table>
+
+<details>
+<summary>🎬 视频播放说明</summary>
+
+<video controls width="100%" poster="docs/media/poster.jpg" src="https://raymortwinkle.github.io/Tingji-Open/media/promo.mp4"></video>
+
+GitHub README 的视频标签可能无法直接播放；如果没有播放器，请[点击这里观看 MP4](https://raymortwinkle.github.io/Tingji-Open/media/promo.mp4)。以上画面来自宣传片，展示的是产品理念；本仓库交付的是独立命令行客户端，画面中的界面并非该客户端的操作界面。
+
+</details>
+
+## 💡 为什么做它？
+
+🎧 采访、讨论或一场小小的会议结束后，想找回某句话，常常只能拖着进度条反复听。聽記把录音整理成带时间和说话人的文字：想核听时有线索，想分享时能导出字幕或笔记。🔒 模型准备好后，音频处理在自己的电脑上完成，断网也可以运行。
+
+## ✨ 核心亮点
+
+- 🏠 **声音留在本机**：使用本地 CPU 推理，模型权重准备完成后无需联网处理音频。
+- 🗣️ **分清谁在说话**：自动估计说话人数，也可以在已知人数时手动指定；编号按首次出现顺序排列。
+- ⏱️ **给文字留下时间**：每段记录毫秒级起止时间和说话人，方便回到音频核对原话。
+- 📦 **一份内容，多种去处**：导出 JSON、SRT 或 Markdown；编辑 JSON 后还能重新生成字幕和笔记。
+- 🌏 **多语言录音可用**：默认自动识别，也可指定中文、英文、粤语、日语或韩语。
+
+> 识别和说话人分离都可能出错，重要内容请结合原音核听。重叠发言可能重复或错配，说话人编号仅在当前文件内有效。
+
+<a id="architecture"></a>
+## 🏗️ 工作原理
+
+从一段短录音，到可以编辑、导出的逐字稿：
+
+```mermaid
+flowchart LR
+    A["🎙️ WAV 音频"] --> B["pyannote<br/>语音分段"]
+    B --> C["CAM++<br/>声纹聚类"]
+    C --> D["合并同人相接轮次<br/>长轮次切分"]
+    D --> E["SenseVoice Small<br/>语音识别"]
+    E --> F["带时间与说话人的逐字稿"]
+    F --> G["JSON · SRT · Markdown"]
+```
+
+客户端接收 **最长 10 分钟、16 kHz、单声道、PCM16 WAV**。模型需要单独下载；具体准备方式和上游许可见 [MODELS.md](MODELS.md)。
+
+<a id="evaluation"></a>
+## 📊 实测改善：让译文回到更合适的原句
+
+下面是 **Tingji 主应用的 Dart 译文对齐器**在同条件下的改造对比，衡量实时译文回贴到离线句子的规则与性能；它不是本仓库 Python 客户端的语音识别评测。
+
+| 测试场景 | 改造前 | 改造后 |
+|:--|--:|--:|
+| 命名场景：完整输出符合手写期望 | 7 / 11 | **11 / 11** |
+| 固定种子：命中穷举参照选择 | 404 / 500 | **500 / 500** |
+| 合成时间轴：译文回贴到边界吻合短轮 | 0 / 1,800 | **1,800 / 1,800** |
+| 病态压力输入：离线时间字段读取次数 | 6,517,467 | **3,602** |
+| 同一压力输入：完整函数调用中位数 | 123.579 ms | **1.389 ms** |
+
+<details>
+<summary>🔎 展开查看评测口径与边界</summary>
+
+测量平台为 Apple M1 Max、Darwin arm64、Dart 3.14.0；前后使用相同依赖锁与夹具。压力输入包含 1,800 个短轮和一个覆盖全场的长轮，是有意放大的病态合成场景，不能视作真实会话的错贴率。字段读取次数不包括排序、集合操作和字符串拼接；计时则覆盖完整函数调用，预热后交替记录 12 对样本，表中为中位数，结果会受负载等因素影响。
+
+普通短轮输入的中位数由 **1.509 ms** 变为 **1.623 ms**。这些数据不能推算语音识别速度、整场会议耗时或识别准确率；完全同时间的多人发言仍需要声音或人工判断。[查看完整报告、原始结果与复现方式](docs/evals/refactor-1126-report.md)。
+
+</details>
+
+<a id="quickstart"></a>
+## 🚀 3 分钟本地跑起来
+
+### 先看一份字幕：无需安装依赖或模型
+
+在仓库根目录运行，只需要 Python 3：
 
 ```sh
 python3 -m tingji render examples/meeting.json --format srt
@@ -16,11 +109,11 @@ python3 -m tingji render examples/meeting.json --format srt
 陈川：我负责更新座位图，明天中午前发给志愿者。
 ```
 
-这段中文是原创手工示例。想听实际识别效果，可以对照附带的英文双声线录音和未校对输出。留意第二轮，播报的 “the notes today” 被写成了 “the notice in May”。[中文示例](examples/meeting.json) · [试听 WAV](examples/studio.wav) · [原始推理结果](examples/studio.transcript.json) · [合成台词](tools/make_studio.py)
+这是一份原创手工示例，适合先感受输出格式。也可以[试听英文双声线录音](examples/studio.wav)，并对照[未经校对的推理结果](examples/studio.transcript.json)：其中 “the notes today” 被识别成了 “the notice in May”。
 
-## 在自己的机器上转写
+### 想转写自己的录音？
 
-已验证的环境为 macOS arm64、CPython 3.12。先在独立环境安装推理依赖，再按模型准备指南下载并核验权重。准备完成后，可以在离线机器运行同样的命令。[模型准备与许可](MODELS.md)
+已验证环境为 macOS arm64、CPython 3.12。先按[模型准备指南](MODELS.md)下载并校验权重至 `models` 目录，再在仓库根目录运行；模型下载与安装耗时取决于网络和机器，不包含在上面的快速预览中。
 
 ```sh
 python3.12 -m venv .venv
@@ -30,38 +123,18 @@ python -m tingji transcribe examples/studio.wav --models models --speakers 2 --l
 python -m tingji render studio.json --format srt -o studio.srt
 ```
 
-换成自己的采访时，省略 `--speakers` 即可自动估计人数。已知是两人访谈时可以指定 `--speakers 2`。中文录音可用 `--language zh`，默认自动识别。读取 M4A、视频或多声道文件前，先在本地转换。
+换成自己的 WAV 时，将 `examples/studio.wav` 替换为文件路径；省略 `--speakers` 可自动估计人数，中文录音可指定 `--language zh`。其他格式或多声道音频请先转换，例如：
 
 ```sh
 ffmpeg -i interview.m4a -ac 1 -ar 16000 -c:a pcm_s16le interview.wav
 python -m tingji transcribe interview.wav --models models --language zh --format md -o interview.md
 ```
 
-## 从声音到可以核听的一行文字
+## 📚 延伸阅读 & 许可
 
-| 步骤 | 终端客户端的行为 |
-| --- | --- |
-| 找轮次 | pyannote 分段与 CAM++ 声纹聚类在本机执行。按首次出现的顺序给说话人编号。 |
-| 听写 | 对同一个人的相接或重叠轮次先取并集。长轮次在接近上限的安静短帧切开，再送入 SenseVoice。 |
-| 留下时间 | 每段保存毫秒起止、说话人和文本，导出 SRT 时直接换算为播放器时间。不同说话人的重叠区间会保留。 |
-| 核对与导出 | 人工核听后编辑 JSON，即可重新导出笔记与字幕。指定输出文件时，客户端先完成临时文件再原子替换。 |
+- ✨ [在线交互体验站](https://raymortwinkle.github.io/Tingji-Open/) · 🎬 [中文宣传片](https://raymortwinkle.github.io/Tingji-Open/media/promo.mp4)
+- 📊 [译文对齐评测报告与复现](docs/evals/refactor-1126-report.md) · 🧪 [客户端实跑测试日志](docs/evals/artifacts/open-tests.txt)
+- 🧰 [模型准备与上游许可](MODELS.md) · 💬 [Ray 的个人主页](https://raymor.top)
+- 📄 本仓库自有源代码采用 [MIT 许可](LICENSE)；模型权重需遵守各自的上游协议，仓库不含模型权重。宣传片可随本项目原样展示，旁白涉及的声音与人格权益独立于代码许可。
 
-本版面向短录音，接受至多 10 分钟的 16 kHz 单声道 PCM16 WAV，分离阶段需把采样读入内存。多人同时讲话时，每位说话人的片段仍来自同一份混音，逐字稿可能重复或错配。编号只在当前文件内有意义。识别空结果会返回空数组或空字幕，并在终端提示。
-
-## 验证与贡献
-
-```sh
-python3 -m unittest discover -s tests -v
-# 安装推理依赖、准备模型后，同时运行真实双声线 WAV 的端到端测试
-TINGJI_MODELS=models python -m unittest discover -s tests -v
-```
-
-测试覆盖毫秒边界、重叠轮次、无效 WAV、导出失败保留旧文件，以及真实推理入口。欢迎提供可以公开的小样本、预期输出和运行命令。提交样本前请取得发言者同意。[测试源文件](tests/test_cli.py) · [实跑输出](docs/evals/artifacts/open-tests.txt)
-
-工程附录记录 Tingji 主应用的另一项问题：一条实时译文，遇到重叠的离线轮次时应该归给谁。附录中的分数来自 Dart 对齐器；本页 WAV 演示的语音识别与分离另有独立输出。[对齐实验与可复现脚本](docs/evals/refactor-1126-report.md)
-
-## 项目与许可
-
-Tingji Open 是可独立运行的离线命令行客户端。主应用的录音界面、账户、同步、云端纪要和服务端均在独立版本中维护。本仓库的自有源代码采用 MIT 许可。模型权重适用各上游协议，仓库随附原创合成示例，不含模型权重。[MIT 许可](LICENSE) · [模型来源](MODELS.md)
-
-展示页题图由 AI 生成。宣传片可随本项目原样展示；旁白涉及的声音与人格权益独立于代码许可。
+欢迎提供可公开的小样本、预期输出和运行命令；提交录音前请取得发言者同意。喜欢这个项目的话，欢迎点个 ⭐，让更多人找到它。
