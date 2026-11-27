@@ -95,6 +95,8 @@ flowchart LR
 <a id="quickstart"></a>
 ## 🚀 3 分钟本地跑起来
 
+在仓库根目录运行 `python3 -m http.server 8765 --bind 127.0.0.1 --directory docs`，打开 [本地回放工作台](http://127.0.0.1:8765/studio/)。内置原声、译文与导出功能均可离线使用。
+
 ### 先看一份字幕：无需安装依赖或模型
 
 在仓库根目录运行，只需要 Python 3：

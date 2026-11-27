@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>听记 · 录音工作台</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="studio.css" />
+    <script src="core.js" defer></script>
+    <script src="studio.js" type="module"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand"><b>聽</b> 听记 <span>/ Studio</span></div>
+      <span class="local">本地回放</span>
+    </header>
+    <main>
+      <section class="transport" aria-labelledby="title">
+        <div class="eyebrow">双人会议 · 英语原声</div>
+        <h1 id="title">会前确认</h1>
+        <p class="description">
+          点选发言可定位原声。人工示例译文按模拟到达时间回贴，拖动进度可重放这一过程。
+        </p>
+        <div class="console">
+          <div class="clockline">
+            <span id="state" role="status">载入录音…</span
+            ><span
+              ><output id="clock">00:00</output> /
+              <span id="duration">—</span></span
+            >
+          </div>
+          <canvas id="wave" aria-hidden="true"></canvas>
+          <input
+            type="range"
+            id="seek"
+            min="0"
+            max="1"
+            value="0"
+            step="10"
+            aria-label="回放位置"
+            disabled
+          />
+          <div id="tracks" aria-label="说话人时间轴"></div>
+          <div class="controls">
+            <button id="play" class="primary" disabled>▶ 播放</button
+            ><button id="next" disabled>下一条译文 →</button>
+            <label class="rate"
+              >速度
+              <select id="speed" aria-label="播放速度">
+                <option>1×</option>
+                <option>1.5×</option>
+                <option>2×</option>
+              </select></label
+            >
+          </div>
+        </div>
+        <audio preload="auto" id="audio" src="../media/studio.wav"></audio>
+        <div id="error" role="alert" hidden></div>
+      </section>
+      <section class="transcript" aria-labelledby="transcript-title">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">TRANSCRIPT</div>
+            <h2 id="transcript-title">双语逐字稿</h2>
+          </div>
+          <label class="download"
+            ><span class="sr">导出格式</span
+            ><select id="format">
+              <option value="md">Markdown</option>
+              <option value="srt">SRT</option>
+              <option value="json">JSON</option></select
+            ><button disabled id="export">导出 ↓</button></label
+          >
+        </div>
+        <div class="tools">
+          <input
+            type="search"
+            id="search"
+            aria-label="检索原文或译文"
+            placeholder="检索原文或译文"
+          />
+          <div class="layouts" aria-label="译文布局">
+            <button data-layout="inline" aria-pressed="false">行内</button
+            ><button data-layout="columns" aria-pressed="true">分栏</button>
+          </div>
+        </div>
+        <div id="count" aria-live="polite"></div>
+        <div id="rows" data-layout="columns"></div>
+      </section>
+    </main>
+  </body>
+</html>

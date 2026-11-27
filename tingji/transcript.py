@@ -36,6 +36,12 @@ def validate(doc):
             "speaker": _string(row.get("speaker"), "speaker"),
             "text": _string(row.get("text"), "text"),
         })
+        if "translation" in row:
+            segments[-1]["translation"] = _string(row["translation"], "translation")
+        if "needsReview" in row:
+            if type(row["needsReview"]) is not bool:
+                raise ValueError("needsReview 应为布尔值")
+            segments[-1]["needsReview"] = row["needsReview"]
     segments.sort(key=lambda row: (row["startMs"], row["endMs"]))
     return {"schema": "tingji.transcript.v1", "title": title,
             "durationMs": duration, "segments": segments}
@@ -61,6 +67,8 @@ def render(doc, format_name):
         for i, row in enumerate(doc["segments"], start=1):
             start, end = clock(row["startMs"], ","), clock(row["endMs"], ",")
             text = html.escape(f"{row['speaker']}：{row['text']}", quote=False)
+            if row.get("translation"):
+                text += "\n" + html.escape(row["translation"], quote=False)
             entries.append(f"{i}\n{start} --> {end}\n{text}\n")
         return "\n".join(entries)
     if format_name != "md":
@@ -70,6 +78,8 @@ def render(doc, format_name):
         stamp = f"{clock(row['startMs'])}–{clock(row['endMs'])}"
         speaker = markdown_text(row["speaker"])
         lines.extend((f"**{speaker}** · {stamp}", "", markdown_text(row["text"]), ""))
+        if row.get("translation"):
+            lines.extend(("> " + markdown_text(row["translation"]), ""))
     if not doc["segments"]:
         lines.append("没有可导出的发言。")
     return "\n".join(lines).rstrip() + "\n"

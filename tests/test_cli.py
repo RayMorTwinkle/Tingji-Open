@@ -75,6 +75,16 @@ class TranscriptTests(unittest.TestCase):
         self.assertIn(r"\*\*好\*\* &lt;script&gt;", render(self.doc, "md"))
         self.assertIn("**好** &lt;script&gt;", render(self.doc, "srt"))
 
+    def test_bilingual_studio_export_round_trip(self):
+        row = self.doc["segments"][0]
+        row.update(translation="Review <window>.", needsReview=True)
+        self.assertEqual(json.loads(render(self.doc, "json"))["segments"][0], row)
+        self.assertIn("> Review &lt;window&gt;.", render(self.doc, "md"))
+        self.assertIn("\nReview &lt;window&gt;.", render(self.doc, "srt"))
+        row["needsReview"] = "false"
+        with self.assertRaises(ValueError):
+            render(self.doc, "json")
+
     def test_type_and_version_errors(self):
         for obj in ([], {}, dict(self.doc, schema="new"), dict(self.doc, durationMs=True),
                     dict(self.doc, segments=[None])):
